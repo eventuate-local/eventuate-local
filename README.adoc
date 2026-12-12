@@ -2,10 +2,12 @@
 
 [cols="a,a"]
 |===
-| Spring/Micronaut
+| Spring
 | image::https://img.shields.io/maven-central/v/io.eventuate.local.java/eventuate-local-bom[link="https://search.maven.org/artifact/io.eventuate.local.java/eventuate-local-bom"]
 | Quarkus
 | image::https://img.shields.io/maven-central/v/io.eventuate.local.java/eventuate-local-quarkus-bom[link="https://search.maven.org/artifact/io.eventuate.local.java/eventuate-local-quarkus-bom"]
+| Micronaut
+| https://github.com/eventuate-local/eventuate-local-micronaut
 |===
 
 image::http://eventuate.io/i/logo.gif[]

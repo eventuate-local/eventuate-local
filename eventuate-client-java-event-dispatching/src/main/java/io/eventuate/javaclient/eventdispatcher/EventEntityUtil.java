@@ -2,7 +2,6 @@ package io.eventuate.javaclient.eventdispatcher;
 
 import io.eventuate.Event;
 import io.eventuate.EventEntity;
-import org.springframework.core.annotation.AnnotationUtils;
 
 public class EventEntityUtil {
   public static Class<?> toEntityType(Class<Event> eventType) {
@@ -16,7 +15,7 @@ public class EventEntityUtil {
   }
 
   public static String toEntityTypeName(Class<Event> eventType) {
-    EventEntity a = AnnotationUtils.findAnnotation(eventType, EventEntity.class);
+    EventEntity a = AnnotationLookup.findAnnotation(eventType, EventEntity.class);
     if (a == null)
       a = eventType.getPackage().getAnnotation(EventEntity.class);
     if (a == null)

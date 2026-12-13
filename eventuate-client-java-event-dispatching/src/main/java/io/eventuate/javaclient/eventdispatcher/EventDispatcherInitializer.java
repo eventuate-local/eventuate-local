@@ -10,8 +10,6 @@ import io.eventuate.javaclient.eventhandling.exceptionhandling.EventDeliveryExce
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.annotation.AnnotationUtils;
-import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Field;
@@ -51,12 +49,12 @@ public class EventDispatcherInitializer {
   public void registerEventHandler(Object eventHandlerBean, String beanName, Class<?> beanClass) {
     logger.info("registering event handler: bean: {}, name: {}, class", eventHandlerBean, beanName, beanClass);
 
-    List<AccessibleObject> fieldsAndMethods = Stream.<AccessibleObject>concat(Arrays.stream(ReflectionUtils.getUniqueDeclaredMethods(beanClass)),
+    List<AccessibleObject> fieldsAndMethods = Stream.<AccessibleObject>concat(AnnotationLookup.uniqueDeclaredMethods(beanClass).stream(),
             Arrays.stream(beanClass.getDeclaredFields()))
             .collect(toList());
 
     List<AccessibleObject> annotatedCandidateEventHandlers = fieldsAndMethods.stream()
-            .filter(fieldOrMethod -> AnnotationUtils.findAnnotation(fieldOrMethod, EventHandlerMethod.class) != null)
+            .filter(fieldOrMethod -> AnnotationLookup.findAnnotation(fieldOrMethod, EventHandlerMethod.class) != null)
             .collect(toList());
 
     List<EventHandler> handlers = annotatedCandidateEventHandlers.stream()
@@ -85,7 +83,7 @@ public class EventDispatcherInitializer {
             })
             .collect(toList());
 
-    EventSubscriber a = AnnotationUtils.findAnnotation(beanClass, EventSubscriber.class);
+    EventSubscriber a = AnnotationLookup.findAnnotation(beanClass, EventSubscriber.class);
     if (a == null)
       throw new RuntimeException("Needs @EventSubscriber annotation: " + eventHandlerBean);
 

@@ -1,0 +1,8 @@
+
+dependencies {
+    api project(":eventuate-client-java")
+    api project(":eventuate-client-java-event-handling")
+}
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}

@@ -2,24 +2,34 @@
 
 set -e
 
+VARIANT=${1?"usage: $0 <variant> [gradle arguments...]"}
+shift
+# Capitalised without Bash 4's ${VARIANT^}, so that it works with macOS's Bash 3.2
+VARIANT_TASK=test$(echo "${VARIANT:0:1}" | tr '[:lower:]' '[:upper:]')${VARIANT:1}
+
+GRADLE_ARGS=("$@")
+
 export EVENTUATE_EVENT_TRACKER_ITERATIONS=160
 
-docker="./gradlew ${database}Compose"
 
-./gradlew $* testClasses
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} testClasses
 
-${docker}Down
-${docker}Up
+function compose() {
+  ./gradlew "${VARIANT}Compose$1"
+}
 
-./gradlew build
+compose Down
+compose Up
 
-${docker}Down
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} build -x test "$VARIANT_TASK"
+
+compose Down
 
 export USE_DB_ID=true
 export EVENTUATE_OUTBOX_ID=1
 
-${docker}Up
+compose Up
 
-./gradlew cleanTest build
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} "${VARIANT_TASK}DbId"
 
-${docker}Down
+compose Down

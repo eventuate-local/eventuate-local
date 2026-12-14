@@ -4,4 +4,4 @@ set -e
 
 export database=mysql
 
-./scripts/_build-and-test-all.sh
+./scripts/_build-and-test-all.sh mysql "$@"

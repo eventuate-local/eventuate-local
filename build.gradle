@@ -8,6 +8,7 @@ buildscript {
     }
     dependencies {
         classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-publish:$eventuatePluginsGradleVersion"
+        classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-test-variants:$eventuatePluginsGradleVersion"
         classpath "com.avast.gradle:gradle-docker-compose-plugin:$dockerComposePluginVersion"
     }
 }
@@ -64,6 +65,23 @@ gradle.projectsEvaluated {
         group = JavaBasePlugin.DOCUMENTATION_GROUP
 
         destinationDir file("$buildDir/docs/javadoc")
+    }
+}
+
+apply plugin: "io.eventuate.plugins.gradle.testvariants.TestVariants"
+
+testVariants {
+    variant('mssql') {
+        database 'mssql'; environment SPRING_PROFILES_ACTIVE: 'mssql'
+        variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('mysql') {
+        database 'mysql'
+        variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('postgres') {
+        database 'postgres'; environment SPRING_PROFILES_ACTIVE: 'postgres'
+        variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
     }
 }
 
